@@ -1,6 +1,6 @@
 # Откуда берётся таймаут 300: LLM не думает, она предсказывает
 
-Статья: `article.md`. Опубликована на [hermes-agent.ru](https://hermes-agent.ru/news/otkuda-beretsya-timeout-300/). Исходник: [https://github.com/NikolayGusev-astra/channel-materials](https://github.com/NikolayGusev-astra/channel-materials/tree/main/2026-12-04-timeout-300-no-limit).
+Статья: `article.md`. Опубликована на [hermes-agent.ru](https://hermes-agent.ru/news/otkuda-beretsya-timeout-300/). Исходник: [https://github.com/NikolayGusev-astra/channel-materials](https://github.com/NikolayGusev-astra/channel-materials/tree/master/2026-12-04-timeout-300-no-limit).
 
 ## Скилл no-limit
 
