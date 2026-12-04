@@ -1,0 +1,12 @@
+{
+  "kind": "photo",
+  "message_id": 465,
+  "url": "https://t.me/hermesagentru/465",
+  "links": [
+    "https://hermes-agent.ru/news/otkuda-beretsya-timeout-300/"
+  ],
+  "fingerprint": "916ee3d2a58ea67426c0e2c924bff04760668b17c0ddeb0cf323032d9d85d5ff",
+  "visible": "Откуда берётся таймаут 300\n\nСложность: средняя\n\nТри модели разных семейств писали HTTP-клиент в пустой контекст: 94 таймаута из 95 равны 10, ни одной причины. В коде Hermes Agent 492 числа без причины. Что доказано на arXiv и скилл no-limit, который такое не пропускает.\n\n→ Читать на сайте\n\n🌐 hermes-agent.ru\n📦 Материалы и скилл: GitHub - github.com/NikolayGusev-astra/channel-materials | GitFlic - gitflic.ru/manve-sulimo2/channel-materials\nℹ️ Хотите попробовать, но нет времени разбираться? Напишите в контакты на сайте - поможем с настройкой и подбором сценария под ваши задачи.\n🛠 Наши сервисы: pii-guard.ru | llm.pii-guard.ru | hermes-agent.ru | shturman.ai - сотрудничество и вопросы: TG @sneg1313",
+  "visible_sha256": "21581d68e5bb3c457027d36ea0dec195d10dda97e35ff7b6eec55e09409f382f",
+  "caption_sha256": "bce3cfd9a427e8e1a4753bf377d993e14b83fea41c3f06ab77f5da81cc797eff"
+}
