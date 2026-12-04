@@ -127,8 +127,9 @@ def added_lines(mode, rev, paths):
     return out
 
 
-def files_from(added, paths):
-    if added:
+def files_from(added, paths, mode):
+    # An empty diff means no files in diff mode, not a request for a whole-tree scan.
+    if mode != "all":
         return [Path(p) for p in added if Path(p).suffix in EXTS and Path(p).is_file()]
     if paths:
         found = []
@@ -157,19 +158,21 @@ def main():
 
     mode = "staged" if args.staged else ("since" if args.since else "all")
     added = added_lines(mode, args.since, args.paths) if mode != "all" else {}
-    files = files_from(added, args.paths)
+    files = files_from(added, args.paths, mode)
     if args.exclude_tests:
         files = [f for f in files if "test" not in f.name.lower()]
 
+    scanned = []
     report, counts = [], {"обосновано": 0, "комментарий": 0, "голое": 0, "исключено": 0}
     for path in files:
         try:
             lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
         except OSError:
             continue
+        scanned.append(str(path))
         rows = []
         for i, line in enumerate(lines):
-            if added and i + 1 not in added.get(str(path), set()):
+            if mode != "all" and i + 1 not in added.get(str(path), set()):
                 continue
             if COMMENT_ONLY.match(line):
                 continue
@@ -185,9 +188,9 @@ def main():
 
     bad = counts["голое"] + (counts["комментарий"] if args.fail_on == "commented" else 0)
     if args.json:
-        print(json.dumps({"counts": counts, "files": report, "mode": mode}, ensure_ascii=False, indent=1))
+        print(json.dumps({"counts": counts, "files": report, "mode": mode, "scannedFiles": scanned}, ensure_ascii=False, indent=1))
     else:
-        print(f"# Лимиты: режим {mode}, файлов {len(report)}")
+        print(f"# Лимиты: режим {mode}, прочитано файлов {len(scanned)}, с кандидатами {len(report)}")
         print(f"обосновано {counts['обосновано']}, с комментарием без причины {counts['комментарий']}, "
               f"голых {counts['голое']}, исключено {counts['исключено']}")
         for entry in report:
